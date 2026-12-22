@@ -1,0 +1,13 @@
+.env
+app/vendor/
+.DS_Store
+**/.DS_Store
+app/logs/
+app/config/*.enc
+app/config/*.tmp.*
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+.env.tmp
+__pycache__/

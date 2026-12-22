@@ -1,0 +1,8 @@
+.git
+.env
+vendor
+.DS_Store
+app
+frontend/node_modules
+frontend/dist
+frontend/.vite
