@@ -1,7 +1,7 @@
 <?php
 
 declare(strict_types=1);
-
+ 
 use App\BoardColumnRepository;
 use App\BoardRepository;
 use App\CardRepository;
