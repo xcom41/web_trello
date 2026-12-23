@@ -43,7 +43,7 @@ export function CreateBoardDialog({ open, onClose, onCreate }: CreateBoardDialog
 
   return (
     <Modal
-      description="Дайте проекту название — колонки и карточки можно добавить сразу после создания."
+
       onClose={close}
       open={open}
       title="Новая доска"

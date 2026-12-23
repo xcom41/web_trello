@@ -41,7 +41,7 @@ export function CreateColumnDialog({ open, onClose, onCreate }: CreateColumnDial
 
   return (
     <Modal
-      description="Колонка помогает разделить задачи по этапам работы."
+
       onClose={close}
       open={open}
       title="Новая колонка"

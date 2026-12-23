@@ -7,11 +7,9 @@ export function NotFoundPage() {
       <span className="not-found-icon">
         <CircleHelp size={28} />
       </span>
-      <span className="eyebrow">СТРАНИЦА НЕ НАЙДЕНА</span>
-      <h1>Похоже, эта страница потерялась.</h1>
-      <p>Возможно, ссылка устарела или адрес был введён с ошибкой.</p>
+      <h1>Страница не найдена</h1>
       <Link className="button button--primary" to="/">
-        <ArrowLeft size={16} /> Вернуться в пространство
+        <ArrowLeft size={16} /> К доскам
       </Link>
     </main>
   );

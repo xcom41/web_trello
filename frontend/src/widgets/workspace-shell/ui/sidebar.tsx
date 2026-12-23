@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import {
   ArrowUpRight,
-  ChevronDown,
   LayoutDashboard,
   LogOut,
   PanelsTopLeft,
   Plus,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
@@ -42,23 +40,14 @@ export function Sidebar({ boards, boardsLoading, user, onCreateBoard, onLogout }
   return (
     <aside className="sidebar">
       <div className="sidebar-top">
-        <Link aria-label="Поток — обзор" className="brand" to="/">
+        <Link aria-label="ТреЛоЛо — доски" className="brand" to="/">
           <span className="brand-mark">
             <PanelsTopLeft size={19} strokeWidth={2.5} />
           </span>
-          <span className="brand-word">поток</span>
-          <span className="brand-beta">beta</span>
+          <span className="brand-word">ТреЛоЛо</span>
         </Link>
       </div>
 
-      <div className="workspace-switcher">
-        <div className="workspace-avatar">{initials(user.email)}</div>
-        <div className="workspace-switcher-copy">
-          <strong>Моё пространство</strong>
-          <span>Личный план</span>
-        </div>
-        <ChevronDown aria-hidden="true" className="workspace-switcher-chevron" size={15} />
-      </div>
 
       <nav aria-label="Основная навигация" className="sidebar-nav">
         <NavLink
@@ -69,8 +58,7 @@ export function Sidebar({ boards, boardsLoading, user, onCreateBoard, onLogout }
           to="/"
         >
           <LayoutDashboard size={17} />
-          <span>Обзор</span>
-          <span className="sidebar-shortcut">⌘ 1</span>
+          <span>Все доски</span>
         </NavLink>
         <button className="sidebar-link" onClick={onCreateBoard} type="button">
           <Plus size={17} />
@@ -136,7 +124,7 @@ export function Sidebar({ boards, boardsLoading, user, onCreateBoard, onLogout }
         ) : null}
         {!boardsLoading && filteredBoards.length === 0 ? (
           <div className="sidebar-empty">
-            {search ? 'Ничего не найдено' : 'Здесь появятся ваши доски'}
+            {search ? 'Ничего не найдено' : 'Нет досок'}
           </div>
         ) : null}
         {filteredBoards.map((board, index) => (
@@ -153,15 +141,6 @@ export function Sidebar({ boards, boardsLoading, user, onCreateBoard, onLogout }
       </div>
 
       <div className="sidebar-spacer" />
-      <div className="sidebar-tip">
-        <span className="tip-icon">
-          <Sparkles size={16} />
-        </span>
-        <div>
-          <strong>Маленький шаг — тоже шаг</strong>
-          <span>Добавьте задачу и двигайтесь дальше.</span>
-        </div>
-      </div>
       <div className="sidebar-user">
         <div className="user-avatar">{initials(user.email)}</div>
         <div className="sidebar-user-copy">

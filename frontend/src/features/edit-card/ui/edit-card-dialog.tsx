@@ -84,7 +84,7 @@ export function EditCardDialog({ card, columns, onClose, onSave, onDelete }: Edi
 
   return (
     <Modal
-      description="Обновите описание, срок или переместите задачу в другую колонку."
+
       onClose={onClose}
       open={card !== null}
       title="Карточка задачи"

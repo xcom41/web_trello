@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  ArrowDownToLine,
   ArrowLeft,
   ArrowRight,
-  CalendarDays,
   Check,
   CircleAlert,
   CirclePlus,
@@ -226,21 +224,6 @@ export function BoardPage() {
 
   return (
     <div className="page board-page">
-      <header className="page-topbar board-topbar">
-        <div className="breadcrumbs">
-          <Link to="/">Моё пространство</Link>
-          <span className="breadcrumb-divider">/</span>
-          <strong>{board.name}</strong>
-        </div>
-        <div className="topbar-right">
-          <span className="live-indicator">
-            <i /> Изменения сохраняются автоматически
-          </span>
-          <div className="topbar-date">
-            <CalendarDays size={15} /> {formatDate(board.updated_at)}
-          </div>
-        </div>
-      </header>
 
       <section className="board-heading">
         <div className="board-heading-main">
@@ -248,9 +231,8 @@ export function BoardPage() {
             <ArrowLeft size={17} />
           </Link>
           <div className="board-heading-title">
-            <span className="eyebrow">ПРОЕКТ · ДОСКА</span>
             <h1>{board.name}</h1>
-            <p>{board.description?.trim() || 'Пространство для планов, задач и хороших идей.'}</p>
+            {board.description?.trim() && <p>{board.description}</p>}
           </div>
         </div>
         <div className="board-heading-actions">
@@ -294,9 +276,6 @@ export function BoardPage() {
           </span>
         </div>
         <div className="board-toolbar-right">
-          <span className="drag-hint">
-            <ArrowDownToLine size={14} /> Перетащите карточку в другой этап
-          </span>
           <Button icon={<Plus size={15} />} onClick={() => setCreateColumnOpen(true)} size="sm">
             Добавить колонку
           </Button>
@@ -307,14 +286,7 @@ export function BoardPage() {
 
       {columns.length === 0 ? (
         <div className="board-empty-columns">
-          <div className="board-empty-illustration">
-            <div />
-            <div />
-            <div />
-          </div>
-          <span className="eyebrow">ВАШ ПЛАН — С ЧИСТОГО ЛИСТА</span>
           <h2>Добавьте первый этап</h2>
-          <p>Разделите работу на этапы — например, «К выполнению», «В работе» и «Готово».</p>
           <Button icon={<CirclePlus size={16} />} onClick={() => setCreateColumnOpen(true)}>
             Добавить первую колонку
           </Button>
@@ -374,7 +346,6 @@ export function BoardPage() {
                         }}
                         type="button"
                       >
-                        <span className={`task-card-accent task-card-accent--${index % 4}`} />
                         <span className="task-card-title">{card.title}</span>
                         {card.description?.trim() ? (
                           <span className="task-card-description">{card.description}</span>
@@ -404,7 +375,7 @@ export function BoardPage() {
                       </button>
                     ))}
                   {column.cards.length === 0 ? (
-                    <div className="column-empty">Пока нет задач. Добавьте первую.</div>
+                    <div className="column-empty">Нет задач</div>
                   ) : null}
                 </div>
                 <button
@@ -430,15 +401,6 @@ export function BoardPage() {
         </div>
       )}
 
-      <footer className="board-footer">
-        <span>
-          <span className="footer-sparkle">✦</span> Небольшой прогресс каждый день складывается в
-          большой результат.
-        </span>
-        <Link to="/">
-          К обзору досок <ArrowRight size={14} />
-        </Link>
-      </footer>
 
       <CreateColumnDialog
         onClose={() => setCreateColumnOpen(false)}

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { ApiError } from '../../../shared/api';
 import { Button, InlineError, TextField } from '../../../shared/ui';
 
@@ -102,16 +102,8 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
           value={confirmation}
         />
       ) : null}
-      <div className="auth-form-note">
-        {isRegister ? <LockKeyhole size={15} /> : <Mail size={15} />}
-        <span>
-          {isRegister
-            ? 'Ваши данные защищены и не видны другим участникам.'
-            : 'Мы не будем передавать ваш адрес третьим лицам.'}
-        </span>
-      </div>
       <Button className="auth-submit" disabled={isSubmitting} fullWidth size="lg" type="submit">
-        {isSubmitting ? 'Подождите…' : isRegister ? 'Создать аккаунт' : 'Войти в пространство'}
+        {isSubmitting ? 'Подождите…' : isRegister ? 'Создать аккаунт' : 'Войти'}
         {!isSubmitting ? <ArrowRight aria-hidden="true" size={17} /> : null}
       </Button>
     </form>
