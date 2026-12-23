@@ -5,7 +5,7 @@ namespace App;
 
 use App\Model\Board as BoardRecord;
 use App\Models\Board;
-
+ 
 final class BoardRepository
 {
     private function query(int $ownerId): \Illuminate\Database\Eloquent\Builder
