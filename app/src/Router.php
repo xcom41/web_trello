@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 namespace App;
-
+ 
 final class Router
 {
     /** @var list<array{method: string, path: string, regex: string, controller: AbstractController}> */

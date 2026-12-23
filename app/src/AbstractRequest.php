@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 namespace App;
-
+ 
 /**
  * Base class for use-case requests: validates parameters, then cross-field/business
  * rules, and only then executes the useful payload.
