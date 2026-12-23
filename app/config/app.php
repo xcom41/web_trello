@@ -5,4 +5,4 @@ return [
     'environment' => getenv('APP_ENV') ?: 'development',
     'debug' => true,
     'example_secret' => null,
-];
+]; 
